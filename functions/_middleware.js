@@ -57,7 +57,8 @@ async function jetonValide(env, cookies) {
 }
 
 export async function onRequest({ request, env, next }) {
-  if (!env.MOT_DE_PASSE || env.MOT_DE_PASSE.length < 8) return page("Accès non configuré.", 503);
+  if (!env.MOT_DE_PASSE) return page("Accès non configuré.", 503);
+  if (env.MOT_DE_PASSE.length < 8) return page("Accès non configuré : mot de passe de moins de 8 caractères.", 503);
   const url = new URL(request.url);
 
   if (url.pathname === "/acces" && request.method === "POST") {
