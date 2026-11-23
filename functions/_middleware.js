@@ -1,14 +1,15 @@
 // Accès par mot de passe commun (Cloudflare Pages Functions).
-// Variables du projet : MOT_DE_PASSE (secret), CLE_SESSION (secret, chaîne aléatoire longue).
-// Sans ces variables, tout est refusé. Le mot de passe n'est jamais stocké dans le dépôt.
+// Variable du projet : MOT_DE_PASSE (secret). Sans elle, tout est refusé.
+// La clé de signature des sessions est dérivée du mot de passe : le changer déconnecte tout le monde. Le mot de passe n'est jamais stocké dans le dépôt.
 const COOKIE = "acces";
 const DUREE_S = 60 * 60 * 24 * 90;
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-async function signer(cle, texte) {
-  const k = await crypto.subtle.importKey("raw", enc.encode(cle), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+async function signer(motDePasse, texte) {
+  const cle = await crypto.subtle.digest("SHA-256", enc.encode(`session.point-ia.${motDePasse}`));
+  const k = await crypto.subtle.importKey("raw", cle, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", k, enc.encode(texte)));
 }
 
@@ -52,11 +53,11 @@ async function jetonValide(env, cookies) {
   const m = new RegExp(`(?:^|; )${COOKIE}=(\\d+)\\.([0-9a-f]{64})`).exec(cookies ?? "");
   if (!m) return false;
   if (Number(m[1]) < Date.now() / 1000) return false;
-  return egaux(m[2], await signer(env.CLE_SESSION, `acces.${m[1]}`));
+  return egaux(m[2], await signer(env.MOT_DE_PASSE, `acces.${m[1]}`));
 }
 
 export async function onRequest({ request, env, next }) {
-  if (!env.MOT_DE_PASSE || !env.CLE_SESSION) return page("Accès non configuré.", 503);
+  if (!env.MOT_DE_PASSE || env.MOT_DE_PASSE.length < 8) return page("Accès non configuré.", 503);
   const url = new URL(request.url);
 
   if (url.pathname === "/acces" && request.method === "POST") {
@@ -66,7 +67,7 @@ export async function onRequest({ request, env, next }) {
     await new Promise((r) => setTimeout(r, 600));
     if (mot.length > 200 || !(await egaux(mot, env.MOT_DE_PASSE))) return page("Mot de passe incorrect.", 401);
     const fin = Math.floor(Date.now() / 1000) + DUREE_S;
-    const jeton = `${fin}.${await signer(env.CLE_SESSION, `acces.${fin}`)}`;
+    const jeton = `${fin}.${await signer(env.MOT_DE_PASSE, `acces.${fin}`)}`;
     return new Response(null, {
       status: 303,
       headers: {
