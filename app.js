@@ -1,320 +1,244 @@
+// Point IA : chargement de l'édition, navigation par onglets, pages.
+// Routes : #/ (une), #/r/<rubrique>, #/dossier/<rubrique>, #/voix, #/quiz, #/semaines.
 import { index, charger, enregistrer } from "./edition.js";
-import { rendre, message, activerZoom, ancres } from "./rendu.js";
-import { RUBRIQUES, T } from "./textes.js";
+import { el, riche, lien, ligne, blocs, section, question } from "./rendu.js";
+import { T } from "./textes.js";
 import * as suivi from "./suivi.js";
 
-const journal = document.getElementById("journal");
-const ligneDate = document.getElementById("date");
-const bandeauArchive = document.getElementById("archive");
-const boutonsVue = [...document.querySelectorAll(".onglets [data-vue]")];
-const RELECTURE_MIN_MS = 30 * 60 * 1000;
-const IDS = RUBRIQUES.map((r) => r.id);
+const page = document.getElementById("page");
+const onglets = document.getElementById("onglets");
+const semaine = document.getElementById("semaine");
+const RELECTURE_MS = 30 * 60 * 1000;
 
-let liste = [];          // index des éditions
-let edition = null;      // édition affichée
-let choisie = null;      // date d'une édition passée choisie dans le menu ; null = la dernière
+let liste = [];
+let edition = null;
+let choisie = null; // date d'une semaine passée, sinon la dernière
 let derniereVerif = 0;
-let vue = "actualite";
-try {
-  const v = localStorage.getItem("vue");
-  if (IDS.includes(v) || v === "gardes") vue = v;
-} catch {}
 
-const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const rubrique = () => edition?.rubriques?.find((r) => r.id === vue) ?? null;
-const derniere = () => liste[0]?.date ?? null;
-
-// Un article est lu quand sa fin (sources, dernière brève, score du quiz) est passée à l'écran.
-let lecture = null;
-const observateur = "IntersectionObserver" in window ? new IntersectionObserver((entrees) => {
-  for (const e of entrees) {
-    if ((e.isIntersecting || e.boundingClientRect.bottom < 0) && lecture?.marquer(e.target.dataset.fin)) {
-      observateur.unobserve(e.target);
-      marquerOnglets();
-    }
-  }
-}, { rootMargin: "0px 0px -10% 0px" }) : null;
-
-function suivreLecture() {
-  observateur?.disconnect();
-  const r = rubrique();
-  if (!r || !edition?.date || !observateur) return;
-  lecture = suivi.lus(edition.date, r.id);
-  for (const { id } of ancres(r)) {
-    const bloc = document.getElementById(id);
-    const fin = bloc?.querySelector(".dossier-corps")?.lastElementChild ?? bloc?.lastElementChild;
-    if (!fin || lecture.ids.has(id)) continue;
-    fin.dataset.fin = id;
-    observateur.observe(fin);
-  }
-}
-
-// Onglet d'une rubrique entièrement lue : texte gris.
-function marquerOnglets() {
-  const lues = edition?.date
-    ? suivi.rubriquesLues(edition.date, Object.fromEntries((edition.rubriques ?? []).map((r) => [r.id, ancres(r).map((a) => a.id)])))
-    : new Set();
-  for (const b of boutonsVue) b.classList.toggle("lu", lues.has(b.dataset.vue));
-}
-
-const etiqueterGarde = (b) => {
-  b.textContent = suivi.estGarde(b.dataset.garder) ? `${T.garde} · ${T.retirer}` : T.garder;
+const route = () => {
+  const [, a = "", b = ""] = location.hash.replace(/^#/, "").split("/");
+  return { vue: a || "une", id: b };
 };
+const rubrique = (id) => edition?.rubriques?.find((r) => r.id === id) ?? null;
+
+function dessinerOnglets() {
+  const { vue, id } = route();
+  const items = [{ href: "#/", nom: T.une, actif: vue === "une" }];
+  for (const r of edition?.rubriques ?? []) {
+    items.push({ href: `#/r/${r.id}`, nom: r.nom, actif: (vue === "r" || vue === "dossier") && id === r.id });
+  }
+  if (edition?.quiz?.length) items.push({ href: "#/quiz", nom: T.quiz, actif: vue === "quiz" });
+  onglets.replaceChildren(...items.map((i) => {
+    const a = el("a", "", i.nom);
+    a.href = i.href;
+    if (i.actif) a.setAttribute("aria-current", "page");
+    return a;
+  }));
+  onglets.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+function blocQuiz(i, { suite }) {
+  const qs = edition.quiz;
+  const rep = suivi.reponses(edition.date, qs.length);
+  const g = el("section", "quiz");
+  g.setAttribute("aria-label", T.quiz);
+  const apres = el("div");
+  const montrerSuite = () => apres.replaceChildren(suite());
+  g.append(question(qs[i], rep[i], (c) => { suivi.repondre(edition.date, qs.length, i, c); montrerSuite(); }), apres);
+  if (rep[i] != null) montrerSuite();
+  return g;
+}
+
+function pageUne() {
+  const u = edition.une;
+  const f = document.createDocumentFragment();
+  if (u.visuel) {
+    const img = el("img", "visuel-une");
+    img.src = u.visuel;
+    img.alt = "";
+    f.append(img);
+  }
+  const tete = el("article", "tete-une");
+  tete.append(el("h1", "titre-tete", u.titre), riche("p", "texte", u.texte));
+  const r = rubrique(u.rubrique);
+  if (r) tete.append(lien(`#/r/${r.id}`, T.rubrique(r.nom)));
+  f.append(tete);
+  const lues = suivi.lues(edition.date);
+  const nav = el("nav");
+  nav.setAttribute("aria-label", "Dans ce numéro");
+  for (const x of edition.rubriques) {
+    nav.append(ligne({ href: `#/r/${x.id}`, nom: x.nom, texte: x.resume, note: T.min(x.minutes), classe: lues.has(x.id) ? "lue" : "" }));
+  }
+  if (edition.voix) nav.append(ligne({ href: "#/voix", nom: T.voix, texte: edition.voix.resume, note: T.min(edition.voix.minutes) }));
+  f.append(nav);
+  if (edition.quiz?.length) {
+    const reste = edition.quiz.length - 1;
+    f.append(blocQuiz(0, { suite: () => lien("#/quiz", T.autresQuestions(reste)) }));
+  }
+  const pied = el("p", "pied");
+  if (liste.length > 1) pied.append(lien("#/semaines", T.editions));
+  f.append(pied);
+  return f;
+}
+
+function pageRubrique(r) {
+  const f = document.createDocumentFragment();
+  const tete = el("header", "entete-rubrique");
+  tete.append(el("h1", "nom-rubrique", r.nom), el("p", "note", T.minutes(r.minutes)));
+  f.append(tete);
+  if (r.sections?.length) f.append(...r.sections.map(section));
+  else f.append(riche("p", "texte section", r.resume));
+  if (r.dossier) {
+    f.append(ligne({ href: `#/dossier/${r.id}`, nom: r.dossier.titre, note: T.dossier(r.dossier.minutes), classe: "ligne-dossier" }));
+  }
+  const i = edition.rubriques.indexOf(r);
+  const suivante = edition.rubriques[i + 1];
+  if (suivante) f.append(ligne({ href: `#/r/${suivante.id}`, nom: T.rubrique(suivante.nom), texte: suivante.resume, classe: "bande" }));
+  else if (edition.quiz?.length) f.append(ligne({ href: "#/quiz", nom: T.quiz, classe: "bande" }));
+  suivi.marquerLue(edition.date, r.id);
+  return f;
+}
+
+function pageTexte(nom, note, contenu, retour) {
+  const f = document.createDocumentFragment();
+  const tete = el("header", "entete-rubrique");
+  tete.append(el("h1", "titre-tete", nom), el("p", "note", note));
+  const s = el("section", "section");
+  s.append(...blocs(contenu));
+  f.append(tete, s);
+  if (retour) f.append(ligne({ ...retour, classe: "bande" }));
+  return f;
+}
+
+function pageQuiz() {
+  const qs = edition.quiz;
+  const f = document.createDocumentFragment();
+  const tete = el("header", "entete-rubrique");
+  tete.append(el("h1", "nom-rubrique", T.quiz));
+  f.append(tete);
+  const zone = el("div");
+  const dessiner = () => {
+    const rep = suivi.reponses(edition.date, qs.length);
+    const blocsQ = [];
+    const jusqu = Math.min(qs.length - 1, rep.findIndex((x) => x == null) === -1 ? qs.length - 1 : rep.findIndex((x) => x == null));
+    for (let i = 0; i <= jusqu; i++) {
+      blocsQ.push(blocQuiz(i, { suite: () => {
+        const fin = suivi.reponses(edition.date, qs.length);
+        if (fin.every((x) => x != null)) {
+          const justes = fin.filter((x, k) => x === qs[k].reponse).length;
+          const g = el("div");
+          const b = el("button", "lien", T.recommencer);
+          b.type = "button";
+          b.addEventListener("click", () => { suivi.effacerQuiz(edition.date); dessiner(); scrollTo(0, 0); });
+          if (i === qs.length - 1) g.append(el("p", "verdict", T.score(justes, qs.length)), b);
+          return g;
+        }
+        if (i === jusqu) {
+          const b = el("button", "lien", T.suivante);
+          b.type = "button";
+          b.addEventListener("click", dessiner);
+          return b;
+        }
+        return el("span");
+      } }));
+    }
+    zone.replaceChildren(...blocsQ);
+    zone.lastElementChild?.scrollIntoView({ block: "nearest" });
+  };
+  dessiner();
+  f.append(zone);
+  return f;
+}
+
+function pageSemaines() {
+  const f = document.createDocumentFragment();
+  const tete = el("header", "entete-rubrique");
+  tete.append(el("h1", "nom-rubrique", T.editions));
+  f.append(tete);
+  for (const e of liste) {
+    const a = ligne({ href: "#/", nom: e.semaine_texte, texte: e.titre ?? "" });
+    a.addEventListener("click", () => { choisie = e.date === liste[0].date ? null : e.date; afficher(); });
+    f.append(a);
+  }
+  return f;
+}
 
 function dessiner() {
-  for (const b of boutonsVue) b.setAttribute("aria-pressed", String(b.dataset.vue === vue));
-  if (vue === "gardes") {
-    ligneDate.textContent = T.articlesGardes;
-    bandeauArchive.hidden = true;
-    rendre(journal, null, { garder: { etiqueter: etiqueterGarde }, gardes: suivi.gardes() });
-    observateur?.disconnect();
+  if (!edition) return;
+  const { vue, id } = route();
+  semaine.textContent = edition.semaine_texte;
+  dessinerOnglets();
+  let contenu = null;
+  if (vue === "une") contenu = pageUne();
+  else if (vue === "r" && rubrique(id)) contenu = pageRubrique(rubrique(id));
+  else if (vue === "dossier" && rubrique(id)?.dossier) {
+    const r = rubrique(id);
+    contenu = pageTexte(r.dossier.titre, T.dossier(r.dossier.minutes), r.dossier.blocs, { href: `#/r/${r.id}`, nom: T.rubrique(r.nom) });
+  } else if (vue === "voix" && edition.voix) {
+    contenu = pageTexte(edition.voix.nom, T.voix, edition.voix.blocs, { href: "#/", nom: T.une });
+  } else if (vue === "quiz" && edition.quiz?.length) contenu = pageQuiz();
+  else if (vue === "semaines") contenu = pageSemaines();
+  else contenu = el("p", "note attente", T.introuvable);
+  page.replaceChildren(contenu);
+  if (choisie && vue === "une") {
+    const b = el("button", "lien", T.retourDerniere);
+    b.type = "button";
+    b.addEventListener("click", () => { choisie = null; afficher(); });
+    page.prepend(b);
+  }
+  scrollTo(0, 0);
+  document.title = vue === "r" && rubrique(id) ? `${rubrique(id).nom}, Point IA` : "Point IA";
+}
+
+async function afficher({ silencieux = false } = {}) {
+  if (!silencieux && !edition) page.replaceChildren(el("p", "note attente", T.chargement));
+  const i = await index();
+  derniereVerif = Date.now();
+  if (!i?.liste.length) {
+    if (!edition) page.replaceChildren(el("p", "note attente", T.rien));
     return;
   }
-  ligneDate.textContent = edition ? `${edition.semaine_texte} · ${T.numero(edition.numero)}` : "";
-  const ancienne = edition && edition.date !== derniere();
-  bandeauArchive.hidden = !ancienne;
-  if (ancienne) {
-    const retour = Object.assign(document.createElement("button"), { type: "button", textContent: T.derniere });
-    retour.addEventListener("click", () => ouvrirEdition(null));
-    bandeauArchive.replaceChildren(`${T.archive} `, retour);
+  liste = i.liste;
+  const date = choisie && liste.some((e) => e.date === choisie) ? choisie : liste[0].date;
+  if (silencieux && edition?.date === date && i.source === "cache") return;
+  const e = await charger(date);
+  if (!e) {
+    if (!edition) page.replaceChildren(el("p", "note attente", T.horsLigne));
+    return;
   }
-  const r = rubrique();
-  rendre(journal, r, {
-    garder: { etiqueter: etiqueterGarde },
-    cle: (i) => (edition?.date ? `${edition.date}|${vue}|a${i + 1}` : null),
-    quiz: r?.quiz?.length && edition?.date ? suivi.reponsesQuiz(edition, r.id, r.quiz) : null,
-  });
-  suivreLecture();
-  marquerOnglets();
-  document.title = "Hebdo IA";
+  const change = JSON.stringify(e.donnees) !== JSON.stringify(edition);
+  edition = e.donnees;
+  if (change || !silencieux) dessiner();
+  if (e.source === "reseau") enregistrer(edition, [liste[0].date, date]);
 }
 
-// Garder ou retirer un article (lien en fin d'article).
-journal.addEventListener("click", async (e) => {
-  const b = e.target.closest?.("button[data-garder]");
-  if (!b) return;
-  const cle = b.dataset.garder;
-  if (suivi.estGarde(cle)) {
-    await suivi.retirer(cle);
-    if (vue === "gardes") return dessiner();
-  } else {
-    const [date, rub, id] = cle.split("|");
-    if (date !== edition?.date) return;
-    const article = edition.rubriques.find((r) => r.id === rub)?.articles?.[Number(id.slice(1)) - 1];
-    if (!article) return;
-    await suivi.garder(cle, edition, article);
-  }
-  etiqueterGarde(b);
-});
-
-function changerVue(v) {
-  if (v === vue) return;
-  vue = v;
-  try { localStorage.setItem("vue", vue); } catch {}
-  dessiner();
-  scrollTo(0, 0);
-}
-
-for (const b of boutonsVue) b.addEventListener("click", () => changerVue(b.dataset.vue));
-
-// Charge l'index puis l'édition voulue. silencieux : ne redessine que si l'édition a changé.
-// Renvoie true si l'affichage a changé.
-async function afficher({ silencieux = false } = {}) {
-  derniereVerif = Date.now();
-  const idx = await index();
-  if (idx?.liste.length) liste = idx.liste;
-  const date = choisie ?? derniere();
-  if (!date) {
-    if (!edition) message(journal, T.rien);
-    return false;
-  }
-  if (silencieux && edition?.date === date) return false;
-  const ed = await charger(date);
-  if (!ed) {
-    if (!edition) message(journal, choisie ? T.horsLigne : T.rien);
-    return false;
-  }
-  const nouvelle = edition && edition.date !== ed.donnees.date;
-  edition = ed.donnees;
-  dessiner();
-  if (nouvelle) scrollTo(0, 0);
-  if (ed.source === "reseau") {
-    const manquees = await enregistrer(edition, [derniere(), edition.date].filter(Boolean));
-    if (manquees) console.info(`${manquees} image(s) non enregistrée(s) pour la lecture hors ligne`);
-  }
-  return true;
-}
-
-async function ouvrirEdition(date) {
-  choisie = date && date !== derniere() ? date : null;
-  if (vue === "gardes") vue = IDS[0];
-  message(journal, T.chargement);
-  const change = await afficher();
-  if (!change) dessiner();
-  scrollTo(0, 0);
-}
-
-// Menu latéral : articles de la rubrique, éditions, articles gardés, scores des quiz.
-const menu = document.getElementById("menu");
-const listeRubriques = document.getElementById("menu-rubriques");
-const titreRubriques = document.getElementById("menu-rubriques-titre");
-const listeEditions = document.getElementById("menu-editions");
-const listeGardes = document.getElementById("menu-gardes");
-const titreGardes = document.getElementById("menu-gardes-titre");
-const listeScores = document.getElementById("menu-scores");
-const titreScores = document.getElementById("menu-scores-titre");
-
-function bouton(texte, actif, action, lu = false) {
-  const li = document.createElement("li");
-  const b = Object.assign(document.createElement("button"), { type: "button", textContent: texte });
-  if (actif) b.setAttribute("aria-current", "true");
-  if (lu) b.classList.add("lu");
-  b.addEventListener("click", action);
-  li.append(b);
-  return li;
-}
-
-// Article en cours de lecture : le dernier dont le haut est passé sous le premier quart de l'écran.
-function courant(entrees) {
-  let id = entrees[0]?.id;
-  for (const e of entrees) {
-    const n = document.getElementById(e.id);
-    if (n && n.getBoundingClientRect().top < innerHeight / 4) id = e.id;
-  }
-  return id;
-}
-
-const nomRubrique = (id) => RUBRIQUES.find((r) => r.id === id)?.nom ?? id;
-
-function remplirMenu() {
-  const entrees = vue === "gardes" ? [] : ancres(rubrique());
-  const ici = courant(entrees);
-  const lues = lecture && vue !== "gardes" ? lecture.ids : new Set();
-  titreRubriques.hidden = !entrees.length;
-  titreRubriques.textContent = vue === "gardes" ? "" : nomRubrique(vue);
-  listeRubriques.replaceChildren(...entrees.map(({ id, nom }) => bouton(nom, id === ici, () => {
-    menu.close();
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
-  }, lues.has(id))));
-
-  listeEditions.replaceChildren(...liste.map((e) => bouton(`${T.numero(e.numero)} · ${e.semaine_texte}`,
-    vue !== "gardes" && e.date === edition?.date, () => {
-      menu.close();
-      ouvrirEdition(e.date);
-    })));
-
-  const gardes = suivi.gardes();
-  titreGardes.hidden = !gardes.length;
-  listeGardes.replaceChildren(...gardes.map((g, i) => bouton(g.article.titre, false, () => {
-    menu.close();
-    changerVue("gardes");
-    document.getElementById(`g${i + 1}`)?.scrollIntoView({ block: "start" });
-  })));
-
-  const sc = suivi.scores().slice(0, 12);
-  titreScores.hidden = !sc.length;
-  listeScores.replaceChildren(...sc.map((s) => {
-    const li = document.createElement("li");
-    li.className = "note";
-    li.textContent = `${s.semaine_texte} · ${nomRubrique(s.rubrique)} · ${T.sur(s.justes, s.total)}`;
-    return li;
-  }));
-}
-
-document.getElementById("ouvrir-menu").addEventListener("click", () => {
-  remplirMenu();
-  menu.showModal();
-});
-menu.querySelector(".fermer-menu").addEventListener("click", () => menu.close());
-menu.addEventListener("click", (e) => { if (e.target === menu) menu.close(); });
-
-// Tirer vers le bas en haut de page pour actualiser (téléphone).
-const tirer = document.getElementById("tirer");
-const tirerTexte = tirer.querySelector("p");
-const SEUIL = 72;
-let depart = null;
-let distance = 0;
-let actualisation = false;
-
-function poserTirage(d) {
-  document.documentElement.style.setProperty("--decalage", `${d}px`);
-  tirer.classList.toggle("visible", d > 24 || actualisation);
-}
-
-addEventListener("touchstart", (e) => {
-  if (actualisation || scrollY > 0 || menu.open || e.touches.length !== 1) return;
-  depart = e.touches[0].clientY;
-  distance = 0;
-}, { passive: true });
-
-addEventListener("touchmove", (e) => {
-  if (depart == null) return;
-  const brut = e.touches[0].clientY - depart;
-  if (brut <= 0 || scrollY > 0) { distance = 0; poserTirage(0); return; }
-  distance = Math.min(120, brut * 0.5);
-  document.documentElement.classList.add("glisse");
-  tirerTexte.textContent = distance >= SEUIL ? T.relacher : T.tirer;
-  poserTirage(distance);
-}, { passive: true });
-
-addEventListener("touchend", async () => {
-  if (depart == null) return;
-  depart = null;
-  document.documentElement.classList.remove("glisse");
-  if (distance < SEUIL) { poserTirage(0); return; }
-  actualisation = true;
-  tirer.classList.add("tourne");
-  tirerTexte.textContent = T.actualisation;
-  poserTirage(SEUIL);
-  const debut = Date.now();
-  const change = await afficher({ silencieux: true });
-  if (!change) tirerTexte.textContent = T.aJour;
-  await new Promise((r) => setTimeout(r, Math.max(0, 700 - (Date.now() - debut))));
-  actualisation = false;
-  tirer.classList.remove("tourne");
-  poserTirage(0);
-});
-
-// Bouton du menu : caché quand on descend dans la lecture, visible dès qu'on remonte.
-const boutonMenu = document.getElementById("ouvrir-menu");
-let dernierY = scrollY;
-addEventListener("scroll", () => {
-  const y = scrollY;
-  if (Math.abs(y - dernierY) < 6) return;
-  boutonMenu.classList.toggle("cache", y > 80 && y > dernierY);
-  dernierY = y;
-}, { passive: true });
-
-// Retour au premier plan : chercher une nouvelle édition.
+addEventListener("hashchange", dessiner);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && !choisie && Date.now() - derniereVerif > RELECTURE_MIN_MS) {
-    afficher({ silencieux: true });
-  }
+  if (document.visibilityState === "visible" && Date.now() - derniereVerif > RELECTURE_MS) afficher({ silencieux: true });
 });
 
-activerZoom(journal, document.getElementById("zoom"));
-
-// Mise à jour de l'app elle-même (nouveau service worker).
+// Mise à jour de l'app : proposée, jamais imposée en cours de lecture.
 if ("serviceWorker" in navigator) {
+  const bandeau = document.getElementById("maj");
   navigator.serviceWorker.register("./sw.js").then((reg) => {
     const proposer = (sw) => {
-      document.getElementById("maj").hidden = false;
+      if (!sw || !navigator.serviceWorker.controller) return;
+      bandeau.hidden = false;
       document.getElementById("maj-bouton").onclick = () => sw.postMessage("activer");
     };
-    if (reg.waiting && navigator.serviceWorker.controller) proposer(reg.waiting);
+    if (reg.waiting) proposer(reg.waiting);
     reg.addEventListener("updatefound", () => {
-      const nouveau = reg.installing;
-      nouveau?.addEventListener("statechange", () => {
-        if (nouveau.state === "installed" && navigator.serviceWorker.controller) proposer(nouveau);
-      });
+      const sw = reg.installing;
+      sw?.addEventListener("statechange", () => { if (sw.state === "installed") proposer(sw); });
     });
   }).catch(() => {});
   let recharge = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!recharge) { recharge = true; location.reload(); }
+    if (recharge) return;
+    recharge = true;
+    location.reload();
   });
 }
 
-if (installee) navigator.storage?.persist?.();
-
+suivi.purger();
 afficher();

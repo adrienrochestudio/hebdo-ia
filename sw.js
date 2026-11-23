@@ -1,6 +1,6 @@
 // Changer VERSION à chaque modification de l'app, sinon l'iPhone garde l'ancienne version.
 // Les éditions ne passent pas par VERSION : edition.js les gère (caches "index" et "edition-AAAA-MM-JJ").
-const VERSION = "2026-10-31.3";
+const VERSION = "2026-11-23.1";
 const CACHE_APP = `app-${VERSION}`;
 const FICHIERS = [
   "./",
@@ -12,9 +12,9 @@ const FICHIERS = [
   "./textes.js",
   "./suivi.js",
   "./manifest.webmanifest",
-  "./fonts/source-serif-4-var.woff2",
-  "./fonts/source-serif-4-var-italic.woff2",
-  "./icons/logo.svg",
+  "./fonts/host-grotesk.woff2",
+  "./fonts/newsreader.woff2",
+  "./icons/visuel-une.jpg",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (e) => {
   // Index et éditions : edition.js gère réseau puis cache lui-même.
   if (url.origin === location.origin && url.pathname.includes("/editions/") && url.pathname.endsWith(".json")) return;
 
-  // Images (schémas, cartes, images libres externes) : copie locale d'abord.
+  // Images des éditions : copie locale d'abord.
   if (req.destination === "image") {
     e.respondWith(caches.match(req).then((c) => c || fetch(req)));
     return;

@@ -1,16 +1,29 @@
 {
-  "name": "Hebdo IA",
-  "short_name": "Hebdo IA",
-  "description": "L'actualité de l'intelligence artificielle, ses enjeux environnementaux et sa technique, chaque semaine.",
+  "name": "Point IA",
+  "short_name": "Point IA",
+  "description": "La semaine de l'intelligence artificielle en quinze minutes.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#061a33",
+  "theme_color": "#061a33",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

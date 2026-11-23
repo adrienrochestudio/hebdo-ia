@@ -1,6 +1,6 @@
 // Accès aux éditions publiées : réseau d'abord, copie locale ensuite.
 // editions/index.json : liste des éditions, de la plus récente à la plus ancienne.
-// editions/AAAA-MM-JJ/edition.json : une édition (trois rubriques), avec ses images dans img/.
+// editions/AAAA-MM-JJ/edition.json : une édition (schéma dans SCHEMA.md), avec ses images dans img/.
 // Hors ligne : l'index, la dernière édition et l'édition ouverte (caches "edition-AAAA-MM-JJ").
 
 const INDEX = new URL("./editions/index.json", location.href).href;
@@ -60,23 +60,18 @@ export async function charger(date) {
   return locale ? { donnees: locale, source: "cache" } : null;
 }
 
-// Toutes les images citées par une édition (ou un article seul : { rubriques: [{ articles: [a] }] }).
+// Toutes les images citées par une édition : tout champ "src" trouvé dans le contenu.
 // Les "src" sont relatifs à la racine du site (editions/AAAA-MM-JJ/img/...).
 export function imagesDe(donnees) {
   const urls = new Set();
-  const visiter = (b) => {
-    if (!b || typeof b !== "object") return;
-    if (Array.isArray(b.elements)) b.elements.forEach(visiter);
-    const src = b.src || b.url;
-    if (src) urls.add(src);
-  };
-  for (const r of donnees.rubriques ?? []) {
-    visiter(r.une?.image);
-    for (const a of r.articles ?? []) {
-      visiter(a.couverture);
-      (a.blocs ?? []).forEach(visiter);
+  const visiter = (v) => {
+    if (Array.isArray(v)) v.forEach(visiter);
+    else if (v && typeof v === "object") {
+      if (typeof v.src === "string") urls.add(v.src);
+      Object.values(v).forEach(visiter);
     }
-  }
+  };
+  visiter(donnees);
   return [...urls].map((u) => new URL(u, location.href).href);
 }
 
@@ -93,15 +88,8 @@ export async function enregistrer(donnees, garder) {
     await Promise.all(imagesDe(donnees).map(async (img) => {
       try {
         if (await cache.match(img)) return;
-        // CORS d'abord (Wikimedia et Our World in Data l'acceptent) pour vérifier le statut ;
-        // repli no-cors : réponse opaque, gardée faute de mieux.
-        let rep;
-        try {
-          rep = await fetch(img, { mode: "cors" });
-        } catch {
-          rep = await fetch(img, { mode: "no-cors" });
-        }
-        if (rep.type !== "opaque" && !rep.ok) throw new Error(String(rep.status));
+        const rep = await fetch(img);
+        if (!rep.ok) throw new Error(String(rep.status));
         await cache.put(img, rep);
       } catch {
         manquees += 1;
