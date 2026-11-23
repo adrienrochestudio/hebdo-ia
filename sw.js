@@ -1,6 +1,6 @@
 // Changer VERSION à chaque modification de l'app, sinon l'iPhone garde l'ancienne version.
 // Les éditions ne passent pas par VERSION : edition.js les gère (caches "index" et "edition-AAAA-MM-JJ").
-const VERSION = "2026-11-23.1";
+const VERSION = "2026-11-23.2";
 const CACHE_APP = `app-${VERSION}`;
 const FICHIERS = [
   "./",
@@ -52,7 +52,13 @@ self.addEventListener("fetch", (e) => {
 
   if (url.origin !== location.origin) return;
 
-  // Fichiers de l'app : cache d'abord, page d'accueil en dernier recours.
+  // Page : réseau d'abord, pour que la page de mot de passe s'affiche quand l'accès a expiré ; copie locale hors ligne.
+  if (req.mode === "navigate") {
+    e.respondWith(fetch(req).catch(() => caches.match("./index.html")));
+    return;
+  }
+
+  // Autres fichiers de l'app : cache d'abord.
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((c) =>
       c || fetch(req).catch(() => (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))

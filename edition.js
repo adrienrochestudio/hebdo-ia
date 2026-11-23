@@ -15,7 +15,18 @@ async function depuisReseau(url) {
   const minuteur = setTimeout(() => ctrl.abort(), DELAI_RESEAU_MS);
   try {
     const rep = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+    if (rep.status === 401) {
+      // Accès expiré : recharger une fois pour afficher la page de mot de passe.
+      try {
+        if (!sessionStorage.getItem("acces-demande")) {
+          sessionStorage.setItem("acces-demande", "1");
+          location.reload();
+        }
+      } catch {}
+      return null;
+    }
     if (!rep.ok) return null;
+    try { sessionStorage.removeItem("acces-demande"); } catch {}
     return await rep.json();
   } catch {
     return null;
