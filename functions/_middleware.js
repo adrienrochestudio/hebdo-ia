@@ -2,7 +2,7 @@
 // Variable du projet : MOT_DE_PASSE (secret). Sans elle, tout est refusé.
 // La clé de signature des sessions est dérivée du mot de passe : le changer déconnecte tout le monde. Le mot de passe n'est jamais stocké dans le dépôt.
 const COOKIE = "acces";
-const DUREE_S = 60 * 60 * 24 * 90;
+const DUREE_S = 60 * 60 * 24 * 400; // durée maximale acceptée par les navigateurs
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
