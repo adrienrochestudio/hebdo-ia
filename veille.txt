@@ -1,0 +1,183 @@
+Veille du 29/11/2026 15h05 (heure de Paris), 168 dernières heures
+
+## Actualité
+[1] Après le faux départ de Jensen Huang de Nvidia, la guerre des puces entre les Etats-Unis et la Chine se durcit · Le Monde · 29/11 05h00
+[2] L’IA, tremblement de terre dans les formations de création littéraire : « Dans quelle mesure l’utiliser me dépossède de mon œuvre ? » · Le Monde · 28/11 07h00
+[3] Plongée dans le monde des IA débridées, ces intelligences artificielles déchaînées pouvant servir des desseins illégaux · Le Monde · 28/11 05h00
+[4] OpenAI accuse Apple de vol de secrets et de pressions sur ses fournisseurs · Le Monde · 27/11 22h49
+[5] Charles Ferguson, investisseur et actionnaire de Nvidia : « Jensen Huang est déconnecté de la réalité et son ego est totalement hors de cont · Le Monde · 27/11 17h00
+[6] Pologne : l’armée annonce qu’elle utilisera l’IA de l’entreprise américaine Palantir · Le Monde · 27/11 16h43
+[7] « Pour la littérature, le recours à l’IA est un vrai naufrage ! » : après l’affaire Thélyson Orélien, des écrivains face à l’intelligence ar · Le Monde · 27/11 06h00
+[8] Le virage au forceps des alliés de l’OTAN vers des opérations militaires dopées à l’IA de Palantir · Le Monde · 26/11 18h35
+[9] Flock : Manhack Nettoyage · Next · 28/11 13h37
+[10] NVIDIA accepte de verser 290 millions de dollars pour solder le litige sur le minage · Next · 27/11 17h30
+[11] Oui, on peut faire tourner macOS sur une base Linux · Next · 27/11 16h51
+[12] ☕️ Le New York Times interdit Photoshop 2027 à ses photographes à cause de l’IA · Next · 27/11 16h19
+[13] Carte bancaire : qui connaît vraiment votre code PIN ? · Next · 27/11 15h51
+[14] ☕️ X met enfin en place des contrôles parentaux · Next · 27/11 15h29
+[15] Ariane succède officiellement à la DINUM et pourra imposer ses outils aux ministères · Next · 27/11 15h07
+[16] Olala ! On a testé des IA génératives sur CPU, avec 5 machines et plus de 1 000 prompts · Next · 27/11 11h34
+[17] Samsung is testing a feature that changes the angle of photos you’ve already taken · The Verge AI · 28/11 19h54
+[18] Android’s DIY widgets are a bit of vibe-coding fun · The Verge AI · 27/11 15h00
+[19] 42 state AGs are trying to stop Character.AI from selling users’ chats · The Verge AI · 26/11 10h54
+[20] Google’s patent for custom AI video feeds paints a bleak picture of entertainment’s future · The Verge AI · 25/11 22h51
+[21] FCC signs off on SpaceX’s plan to put up to 1 million data center satellites into space · The Verge AI · 25/11 18h44
+[22] Nothing offers a full look at its AI earbuds and charging case · The Verge AI · 25/11 17h00
+[23] Amazon is reportedly in talks to end Muse AI shopping block · The Verge AI · 25/11 15h12
+[24] Has vibe coding made open source the new normal for synths? · The Verge AI · 25/11 14h00
+[25] AI is straining America’s open records systems · MIT Technology Review · 25/11 11h00
+[26] A legendary philosopher isn’t buying Anthropic’s consciousness argument · MIT Technology Review · 23/11 18h36
+[27] Ars Live recap: Don’t expect military attacks on data centers to stop · Ars Technica AI · 25/11 17h47
+[28] AI may soon change what it means to be a theoretical physicist · Ars Technica AI · 25/11 13h00
+[29] What's going on with the Riemann hypothesis? · Ars Technica AI · 24/11 21h34
+[30] Amazon drone crashes on garage after delivering shampoo, draws FAA probe · Ars Technica AI · 24/11 19h47
+[31] Tidal announces ban on AI-generated music; 27 million tracks will be deleted · Ars Technica AI · 24/11 18h34
+[32] How Trump and Silicon Valley forced Nvidia to take Jensen Huang back · Ars Technica AI · 24/11 15h56
+[33] Amazon says hackers' AI agents found and exploited 0-day with little human input · Ars Technica AI · 24/11 13h30
+[34] States sue SpaceX to stop Grok from generating child sex images, revenge porn · Ars Technica AI · 23/11 22h30
+[35] Anthropic denies that Claude is ‘trained to sabotage work’ · TechCrunch AI · 28/11 21h45
+[36] OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’ · TechCrunch AI · 28/11 18h46
+[37] Sakana AI’s CEO says its homegrown models are about more than Japan’s national security · TechCrunch AI · 28/11 15h00
+[38] Nvidia hits pause on chip shipments to Southeast Asia · TechCrunch AI · 26/11 21h03
+[39] Grand Theft Auto VI proves why efficiency isn’t a virtue · TechCrunch AI · 26/11 17h00
+[40] S&P considers Nvidia credit downgrade over governance and ‘key man’ risks · TechCrunch AI · 25/11 23h44
+[41] OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work · TechCrunch AI · 25/11 21h03
+[42] Jensen Huang broke Nvidia’s code of conduct, and his employees may not forget it · TechCrunch AI · 25/11 20h54
+[43] Philosopher Thomas Nagel calls the idea of AI consciousness "just ridiculous" · The Decoder · 29/11 15h00
+[44] Anthropic rejects claims that Claude sabotages coding work tied to AI development · The Decoder · 29/11 13h37
+[45] Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows · The Decoder · 29/11 12h12
+[46] AI's 22-minute archive find has historians wondering whether their math moment has arrived · The Decoder · 29/11 11h14
+[47] Amateur astronomers use OpenAI Codex to spot possible new exoplanets in old NASA data · The Decoder · 29/11 10h35
+[48] New study casts doubt on how AI companies test the safety systems meant to keep their agents in check · The Decoder · 28/11 19h46
+[49] Terence Tao sees AI ushering in "Big Math," but calls major tech firms' proofs "toxic waste" · The Decoder · 28/11 15h45
+[50] UK Parliament demands unredacted METR safety report after Anthropic redacts most of the evidence · The Decoder · 28/11 14h42
+[51] How foreign AI romance apps are reshaping youth intimacy in Africa · Rest of World · 25/11 12h00
+
+## Laboratoires
+[52] GPT-6 models demonstrate intrinsic protein-design capabilities · OpenAI · 24/11 14h00
+[53] Searching for distant planets with Astra · OpenAI · 24/11 12h00
+[54] How Intentful uses dots to make more time for growth · OpenAI · 24/11 01h00
+[55] How iFood scales coding agents across 15,000 repositories · OpenAI · 24/11 01h00
+[56] Clay helps sales teams win with Codex and ChatGPT · OpenAI · 24/11 01h00
+[57] OpenAI and Cisco introduce Shirudo · OpenAI · 23/11 22h20
+[58] Connected intelligence for in-house legal · OpenAI · 23/11 09h00
+[59] Richpanel helps companies automate 50% of support in 30 days · OpenAI · 23/11 09h00
+[60] How Gemini is changing the game for Golden State's organization and fans. · Google AI · 24/11 17h00
+[61] A more tailored Google Search that’s uniquely yours · Google AI · 23/11 18h00
+[62] Taking Trainium3 to the Track: Generating Videos with LTX-2.5 · Hugging Face · 27/11 01h00
+[63] Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon · Hugging Face · 26/11 12h37
+[64] Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference · Hugging Face · 26/11 06h05
+[65] Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems · Hugging Face · 26/11 01h00
+[66] Where scientists draw the line on AI agents · Hugging Face · 25/11 19h52
+[67] An Indic Voice Agent with CUGA · Hugging Face · 25/11 11h22
+[68] Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000 · Hugging Face · 25/11 01h00
+[69] How to build and maintain an agentic evaluation · Hugging Face · 23/11 01h00
+[70] Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season · NVIDIA · 23/11 18h00
+
+## Chine et Asie
+[71] Mainland Chinese chip packager Xinde banks on US curbs, AI boom to narrow Taiwan tech gap · SCMP Tech · 29/11 14h00
+[72] China Telecom trains AI model on Huawei chips as US tightens export curbs · SCMP Tech · 29/11 13h58
+[73] DeepSeek is China’s latest developer to worry about losing control of AI · SCMP Tech · 28/11 03h00
+[74] Should AI really be a matter of national security? · SCMP Tech · 28/11 02h30
+[75] Why Goldman Sachs gives Unitree Robotics a sell rating and sees 48% downside · SCMP Tech · 27/11 15h15
+[76] China’s Tencent makes AI drug discovery breakthrough with Nature paper · SCMP Tech · 27/11 13h30
+[77] Why did an AI chip frenzy send a Chinese blender maker’s stock soaring 370%? · SCMP Tech · 27/11 09h01
+[78] Huawei guilty on 10 counts in US trial; Nvidia’s Jensen Huang returns: SCMP’s 7 highlights · SCMP Tech · 27/11 05h15
+[79] Alibaba denies Qwen post-training chief’s departure, plans lawsuit over rumor · TechNode · 27/11 14h48
+[80] Mercedes launches hybrid CLA in China with Doubao AI and Momenta driving system · TechNode · 27/11 14h47
+[81] Xiaomi reportedly plans December launch for second-generation AI glasses, including display version · TechNode · 27/11 14h46
+[82] Tencent launches Hy3D 3.6 for professional 3D asset generation · TechNode · 27/11 14h44
+[83] Huawei plans to unveil HBM design to challenge Samsung and SK hynix · TechNode · 27/11 14h43
+[84] XREAL’s Google bet meets the holiday season · TechNode · 27/11 09h31
+[85] China launches 6G trials across eight regions, eyes 2030 rollout · TechNode · 27/11 04h28
+[86] Tencent brings Hy4 flash to desktop computers with quantized model release · TechNode · 26/11 07h25
+[87] QY-11 Methalox Engine Completes a Gas-Generator Pressure-Fed Test · Pandaily · 29/11 03h00
+[88] OpenHarmony Community Releases RoboOH 2.0 With RoboMaestro and RoboFrame · Pandaily · 29/11 03h00
+[89] MiniMax Evaluates an Unreleased Model's Reverse-Engineering Capability · Pandaily · 29/11 03h00
+[90] DeepSeek Updates Open-Source Ascend 950 Operators After the September Release · Pandaily · 29/11 03h00
+[91] HICAL's Self-Propelled Rocket Recovery Ship Tianju Enters the Water · Pandaily · 28/11 10h58
+[92] Compute-Cloud Platform at Suanli.cn Adds Dev Machines and Distributed Training · Pandaily · 28/11 10h58
+[93] China Telecom Open-Sources Xing4.1-Preview, a 285B MoE Trained on Ascend 910C · Pandaily · 28/11 10h58
+[94] At XPeng AI Day 2026, He Xiaopeng Says the Brain and Body Must Evolve Together · Pandaily · 28/11 10h56
+
+## Europe
+[95] Statement zum Innenausschuss: AlgorithmWatch warnt vor Fiasko bei KI-Migrationsverwaltungsgesetz · AlgorithmWatch · 23/11 07h00
+[96] ‘We’re not migration software’: Conduct’s CEO on building an AI operating system for enterprise IT teams · Sifted · 27/11 06h00
+[97] Monzo cofounder Tom Blomfield leaves Anthropic after less than six months, reports say · Sifted · 26/11 06h00
+[98] Proxima Fusion CEO calls out ‘short-termism’ amid AI boom · Sifted · 26/11 06h00
+[99] PolyAI’s ex-machine learning chief raises $20m for new robotics startup · Sifted · 25/11 16h00
+[100] How much do you know about your AI agents? · Sifted · 25/11 10h00
+[101] How to build an AI-native VC fund · Sifted · 25/11 06h00
+[102] Plural’s Sten Tamkivi on its €1bn fund, defence tech and why Europe didn’t miss the AI wave · Sifted · 23/11 11h49
+
+## Marchés et financements
+[103] Your AI Startup’s Exit Is Being Shaped By The Deals You Sign Today · Crunchbase News AI · 25/11 13h00
+[104] AI Bias In HR: Why Polished Work Gets Overrated And What to Do About It · Crunchbase News AI · 24/11 13h00
+
+## Environnement
+[105] Telco Play launches standalone 5G network in Poland · Data Center Dynamics · 29/11 13h00
+[106] AI data center developer Lian plans $500m IPO in London, UK · Data Center Dynamics · 29/11 07h00
+[107] Construction begins on AI data center for Leipzig University, Germany · Data Center Dynamics · 28/11 19h00
+[108] Sponsored: From pilot to production: Three enterprise AI infrastructure decisions that matter · Data Center Dynamics · 28/11 17h00
+[109] Federal state of Vienna, Austria, publishes new data center strategy · Data Center Dynamics · 28/11 13h00
+[110] The hidden reliability layer in data centers: why physical connections matter more than ever · Data Center Dynamics · 28/11 12h00
+[111] Spain's NxN acquires hosting and services firm Occentus Networks · Data Center Dynamics · 28/11 09h00
+[112] Sponsored: When batteries fail, can data centers contain the fire? · Data Center Dynamics · 28/11 09h00
+[113] Google, Blue Origin Plan Orbital AI Compute Test · Data Center Knowledge · 25/11 16h54
+[114] Emerging Alternatives to UPS in Data Centers · Data Center Knowledge · 24/11 11h00
+[115] Study Ties 403 US Data Centers to 25.7M Metric Tons of CO2 · Data Center Knowledge · 23/11 11h00
+[116] « J'en ai vu un ! » : ces plongeurs amateurs pistent les discrets hippocampes · Reporterre · 29/11 08h00
+[117] « Pour nettoyer les corps, je n'ai rien à part du sopalin et du détachant multiusages » : l'indigne business de la mort des animaux de compa · Reporterre · 27/11 09h16
+[118] L'IA détruira-t-elle l'humanité ? Un fantasme catastrophiste qui masque les vrais problèmes · Reporterre · 27/11 06h30
+[119] « Ils achètent le silence » : pour faire accepter ses data centers, un constructeur sort le chéquier · Reporterre · 25/11 06h30
+[120] « J'ai deux passions : la forêt et la révolution » : un carnaval révolté pour lutter contre les coupes rases · Reporterre · 23/11 16h16
+[121] Ohio OKs gas plant for data centers despite local voter backlash · Canary Media · 23/11 20h00
+[122] Want 24/7 clean power for data centers? Try giant heat batteries. · Canary Media · 23/11 09h30
+[123] Ivanhoe Mines taps AI to unlock Angola’s geological archives · Mining.com · 26/11 09h43
+[124] Stratum AI model feeds Simberi’s mineral resource estimate · Mining.com · 25/11 13h00
+
+## Technique
+[125] Code-driven AI illustrations are more useful than images from dedicated image models · Simon Willison · 28/11 18h45
+[126] datasette-charts-pie 0.1a0 · Simon Willison · 28/11 07h28
+[127] datasette-charts 0.4a0 · Simon Willison · 28/11 00h57
+[128] datasette-mcp 0.4 · Simon Willison · 27/11 01h26
+[129] Quoting Jack Despain Zhou · Simon Willison · 26/11 16h09
+[130] sqlite3_rsync: Database Remote-Copy Tool For SQLite · Simon Willison · 26/11 07h08
+[131] The New York Times warns photographers not to update Photoshop over AI features · Simon Willison · 26/11 06h08
+[132] Quoting Scott Aaronson · Simon Willison · 26/11 00h26
+[133] Poetry for Engineers: Prompt Engineering for Odysseus · IEEE Spectrum AI · 28/11 15h00
+[134] This ER Doctor Became a Hospital’s First Clinical AI Engineer · IEEE Spectrum AI · 27/11 15h00
+[135] Why Does Voice AI Still Struggle With Kenyans’ Speech? · IEEE Spectrum AI · 24/11 13h00
+
+## Infrastructure
+[136] Beating the Edge AI Power Wall with Low Voltage Foundation IP · The Next Platform · 26/11 01h00
+[137] Dell Is Finally Making Money On GenAI As Traditional Servers Boom · The Next Platform · 25/11 16h58
+[138] ASUS Turbo Radeon AI PRO R9700 Review · ServeTheHome · 24/11 17h00
+[139] Qualcomm’s Oryon 3 Reaches the Top · Chips and Cheese · 26/11 03h14
+
+## Métiers de l'image
+[140] ‘The Rose of Versailles’ Director Ai Yoshimura On Turning A Manga Classic Into A Musical · Cartoon Brew · 25/11 19h22
+[141] The Chroma Awards Are Back as ElevenLabs’ Flagship Competition for AI Creators is Live · No Film School · 24/11 20h30
+[142] How To Stand Out as a Writer in the Age of AI · No Film School · 24/11 17h30
+
+## Autres métiers
+[143] Conclusive Will Review Your Legal AI Claims ‘Slop’ · Artificial Lawyer · 25/11 08h54
+[144] OpenAI Held Talks With AI Native Law Firm · Artificial Lawyer · 24/11 11h21
+[145] A More Measured Approach to AI Fluency · Artificial Lawyer · 24/11 08h42
+[146] Is Going AI Native Incompatible with Big Law? · Artificial Lawyer · 23/11 09h54
+[147] Trade-based financial crime in 2027: Exploring threats, AI and portable trust · Finextra · 19/01 16h00
+[148] Self-service, AI-enabled payments: Putting corporates in control of exceptions · Finextra · 01/12 16h00
+[149] SAP may cut 10,000 jobs to make room for AI · Finextra · 27/11 13h37
+[150] Truelayer and Papa John’s transact AI-powered agentic Pay by Bank payment · Finextra · 27/11 11h28
+[151] Are AI assistants a threat or an opportunity for banks? · Finextra · 27/11 11h02
+[152] Three shifts that will define AI success in 2027: lessons from techUK and Brainstation · Finextra · 27/11 06h41
+[153] BofE says firms need to invest to keep pace with AI threat · Finextra · 26/11 15h31
+[154] Salt Edge and Neumetria offer AI agents and lenders a current, cross-bank view of customers · Finextra · 26/11 14h15
+[155] Confident kids, cautious elders: What we get wrong (and right) about who really understands social media algorithms · Nieman Lab · 24/11 16h06
+[156] STAT+: Here are some health AI conversation starters for the holidays · STAT · 27/11 15h54
+[157] STAT+: Alaskan hospitals use AI to improve stroke care, peptides go mainstream, and RSNA 2026 · STAT · 24/11 15h19
+
+## Voix
+[158] Management consulting is not a thin wrapper on intelligence · Narayanan et Kapoor · 23/11 21h12
+
+158 articles, 0 écarté(s) car déjà traités ; flux en échec : L'Usine Digitale (HTTPError), Import AI (HTTPError), Gary Marcus (HTTPError), ChinAI (Jeffrey Ding) (HTTPError)
