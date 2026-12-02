@@ -2,36 +2,20 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Point IA</title>
-<meta name="description" content="Point IA : la semaine de l'intelligence artificielle en quinze minutes.">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-180.png">
-<link rel="preload" href="./fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Point IA">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#061a33">
-<link rel="stylesheet" href="./styles.css">
-<script type="module" src="./app.js"></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Georgia, serif; color: #1a1a1a; background: #fff; }
+  p { max-width: 30em; padding: 0 24px; font-size: 19px; line-height: 1.5; text-align: center; }
+</style>
 </head>
 <body>
-<div id="maj" class="maj" hidden>
-  <span>Nouvelle version de l'app.</span>
-  <button type="button" id="maj-bouton" class="lien">Recharger</button>
-</div>
-<div class="app">
-  <header class="tete">
-    <a class="marque" href="#/">Point IA</a>
-    <p class="note" id="semaine"></p>
-  </header>
-  <nav class="onglets verre" id="onglets" aria-label="Rubriques"></nav>
-  <main id="page" aria-live="polite"><p class="note attente">Chargement de l'édition.</p></main>
-</div>
+<p>Point IA n'est plus publié. Merci de l'avoir lu.</p>
+<script>
+  // Retire l'ancienne app installée : service worker et caches.
+  if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+  if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k)));
+</script>
 </body>
 </html>
